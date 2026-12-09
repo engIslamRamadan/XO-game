@@ -31,3 +31,18 @@ function handleCellClick(event) {
     currentPlayer = currentPlayer === "X" ? "O" : "X";
 statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
+function checkWinner() {
+    for (let condition of winningConditions) {
+        const [a, b, c] = condition;
+
+        if (
+            gameState[a] &&
+            gameState[a] === gameState[b] &&
+            gameState[a] === gameState[c]
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
