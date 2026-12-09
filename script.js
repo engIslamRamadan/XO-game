@@ -15,4 +15,7 @@ function handleCellClick(event) {
 
     gameState[clickedCellIndex] = currentPlayer;
     clickedCell.textContent = currentPlayer;
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
