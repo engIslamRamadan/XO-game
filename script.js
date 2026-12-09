@@ -5,3 +5,14 @@ const restartButton = document.getElementById("restart");
 let currentPlayer = "X";
 let gameActive = true;
 let gameState = ["", "", "", "", "", "", "", "", ""];
+function handleCellClick(event) {
+    const clickedCell = event.target;
+    const clickedCellIndex = Array.from(cells).indexOf(clickedCell);
+
+    if (gameState[clickedCellIndex] !== "" || !gameActive) {
+        return;
+    }
+
+    gameState[clickedCellIndex] = currentPlayer;
+    clickedCell.textContent = currentPlayer;
+}
