@@ -2,6 +2,12 @@ const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const restartButton = document.getElementById("restart");
 
+const scoreX = document.getElementById("scoreX");
+const scoreO = document.getElementById("scoreO");
+
+let playerXScore = 0;
+let playerOScore = 0;
+
 let currentPlayer = "X";
 let gameActive = true;
 let gameState = ["", "", "", "", "", "", "", "", ""];
