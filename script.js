@@ -28,6 +28,12 @@ function handleCellClick(event) {
     gameState[clickedCellIndex] = currentPlayer;
     clickedCell.textContent = currentPlayer;
 
+    if (checkWinner()) {
+    statusText.textContent = `Player ${currentPlayer} wins!`;
+    gameActive = false;
+    return;
+}
+
     currentPlayer = currentPlayer === "X" ? "O" : "X";
 statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
