@@ -23,18 +23,7 @@ Tic Tac Toe is a two-player game where players take turns marking spaces on a 3�
 - **JavaScript** – Game logic and interactions.
 - **Git & GitHub** – Version control and project hosting.
 
-## 🚀 How to Run
 
-1. Clone the repository:
-
-   ```bash
-   git clone git@github.com:islam785w758-alt/XO-game.git
-   ```
-
-2. Open the project folder.
-3. Open `index.html` in your browser.
-
-You can also use the Live Server extension in Visual Studio Code.
 
 ## 📁 Project Structure
 
@@ -55,4 +44,3 @@ GitHub: [islam785w758-alt](https://github.com/islam785w758-alt)
 
 ---
 
-*Built as part of the Simulation Academy .NET Diploma Git Assignment.*
