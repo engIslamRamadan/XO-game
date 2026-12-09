@@ -1,22 +1,36 @@
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    min-height: 100vh;
     font-family: Arial, sans-serif;
     background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
+
 .game-container {
     text-align: center;
-    margin: 50px auto;
-    padding: 20px;
-    max-width: 400px;
+    padding: 25px;
+    max-width: 450px;
+    width: 100%;
 }
+
 h1 {
     color: #333;
     margin-bottom: 20px;
 }
+
+#status {
+    font-size: 18px;
+    font-weight: bold;
+    color: #444;
+}
+
 .scoreboard {
     display: flex;
     justify-content: center;
@@ -24,4 +38,41 @@ h1 {
     margin: 20px 0;
     font-weight: bold;
     color: #333;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: min(100%, 330px);
+    margin: 20px auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 45px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+
+.cell:hover {
+    background-color: #e2e6ea;
+}
+
+#restart {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    background-color: #333;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#restart:hover {
+    background-color: #555;
 }

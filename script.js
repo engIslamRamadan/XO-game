@@ -1,3 +1,4 @@
+
 const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const restartButton = document.getElementById("restart");
@@ -5,12 +6,13 @@ const restartButton = document.getElementById("restart");
 const scoreX = document.getElementById("scoreX");
 const scoreO = document.getElementById("scoreO");
 
-let playerXScore = 0;
-let playerOScore = 0;
-
 let currentPlayer = "X";
 let gameActive = true;
+
 let gameState = ["", "", "", "", "", "", "", "", ""];
+
+let playerXScore = 0;
+let playerOScore = 0;
 
 const winningConditions = [
     [0, 1, 2],
@@ -35,29 +37,36 @@ function handleCellClick(event) {
     clickedCell.textContent = currentPlayer;
 
     if (checkWinner()) {
-    if (currentPlayer === "X") {
-        playerXScore++;
-        scoreX.textContent = playerXScore;
-    } else {
-        playerOScore++;
-        scoreO.textContent = playerOScore;
+        if (currentPlayer === "X") {
+            playerXScore++;
+            scoreX.textContent = playerXScore;
+        } else {
+            playerOScore++;
+            scoreO.textContent = playerOScore;
+        }
+
+        statusText.textContent = `Player ${currentPlayer} wins!`;
+        gameActive = false;
+        return;
     }
 
-    statusText.textContent = `Player ${currentPlayer} wins!`;
-    gameActive = false;
-    return;
-}
-
+    if (!gameState.includes("")) {
+        statusText.textContent = "It's a Draw!";
+        gameActive = false;
+        return;
+    }
 
     currentPlayer = currentPlayer === "X" ? "O" : "X";
-statusText.textContent = `Player ${currentPlayer}'s turn`;
+
+    statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
+
 function checkWinner() {
     for (let condition of winningConditions) {
         const [a, b, c] = condition;
 
         if (
-            gameState[a] &&
+            gameState[a] !== "" &&
             gameState[a] === gameState[b] &&
             gameState[a] === gameState[c]
         ) {
@@ -67,3 +76,22 @@ function checkWinner() {
 
     return false;
 }
+
+function restartGame() {
+    currentPlayer = "X";
+    gameActive = true;
+
+    gameState = ["", "", "", "", "", "", "", "", ""];
+
+    cells.forEach(cell => {
+        cell.textContent = "";
+    });
+
+    statusText.textContent = "Player X's turn";
+}
+
+cells.forEach(cell => {
+    cell.addEventListener("click", handleCellClick);
+});
+
+restartButton.addEventListener("click", restartGame);
